@@ -62,6 +62,15 @@ drop policy if exists "Admins can delete messages" on messages;
 create policy "Admins can delete messages"
   on messages for delete to authenticated using (is_admin());
 
+-- Table access for the website's API roles. Newer Supabase projects do not grant this
+-- automatically, and without it you get "permission denied for table ...".
+-- The policies above still decide which rows each person can see or change.
+grant select on site_content to anon, authenticated;
+grant insert, update on site_content to authenticated;
+grant insert on messages to anon, authenticated;
+grant select, delete on messages to authenticated;
+grant execute on function is_admin() to anon, authenticated;
+
 -- 4. Image storage ----------------------------------------------
 insert into storage.buckets (id, name, public)
 values ('site-images', 'site-images', true)

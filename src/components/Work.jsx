@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useContent } from '../lib/content.jsx'
+import { youtubeId, youtubeThumb, youtubeEmbed } from '../lib/youtube.js'
 
 export default function Work() {
   const { work, disciplines, person } = useContent()
@@ -37,18 +38,23 @@ export default function Work() {
         </div>
 
         <ul className="gallery">
-          {shown.map((w) => (
-            <li key={w.title + w.image} className={`piece ${w.size ? `piece--${w.size}` : ''}`}>
-              <button className="piece__open" onClick={() => setActive(w)}>
-                <img src={w.image} alt="" loading="lazy" style={w.focus ? { '--focus': w.focus } : undefined} />
-                <span className="sr-only">Enlarge {w.title}</span>
-              </button>
-              <div className="piece__caption">
-                <h3>{w.title}</h3>
-                <p>{w.text}</p>
-              </div>
-            </li>
-          ))}
+          {shown.map((w) => {
+            const vid = youtubeId(w.video)
+            const thumb = w.image || (vid ? youtubeThumb(vid) : '')
+            return (
+              <li key={w.title + (w.image || w.video)} className={`piece ${w.size ? `piece--${w.size}` : ''} ${vid ? 'piece--video' : ''}`}>
+                <button className="piece__open" onClick={() => setActive({ ...w, vid })}>
+                  <img src={thumb} alt="" loading="lazy" style={w.focus ? { '--focus': w.focus } : undefined} />
+                  {vid && <span className="piece__play" aria-hidden="true" />}
+                  <span className="sr-only">{vid ? `Play ${w.title}` : `Enlarge ${w.title}`}</span>
+                </button>
+                <div className="piece__caption">
+                  <h3>{w.title}</h3>
+                  <p>{w.text}</p>
+                </div>
+              </li>
+            )
+          })}
         </ul>
 
         <div className="library">
@@ -67,7 +73,18 @@ export default function Work() {
       >
         {active && (
           <figure>
-            <img src={active.image} alt={active.title} />
+            {active.vid ? (
+              <div className="lightbox__video">
+                <iframe
+                  src={youtubeEmbed(active.vid)}
+                  title={active.title}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              <img src={active.image} alt={active.title} />
+            )}
             <figcaption>
               <strong>{active.title}</strong> {active.text}
             </figcaption>

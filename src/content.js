@@ -94,6 +94,7 @@ export const disciplines = [
 
 // Portfolio pieces. "type" must match one of the discipline ids above.
 // size: "tall" for portrait images, "wide" for landscape, or leave out.
+// video (optional): a YouTube link. The piece then plays the video when clicked.
 // focus (optional): which part of the photo to keep when cropped, e.g. '50% 20%' keeps the top.
 export const work = [
   { type: 'words', title: 'Mum in the Mix', text: 'Weekly lifestyle column in People Daily, 2011 to 2025.', image: 'images/column.jpg', size: 'tall' },
@@ -101,6 +102,7 @@ export const work = [
   { type: 'voice', title: 'Millennial Tapestry', text: 'Recording an episode of the podcast.', image: 'images/podcast.jpg' },
   { type: 'picture', title: 'Chaka Ranch', text: 'Thank-you poster for social media.', image: 'images/design-chaka.jpg', size: 'tall' },
   { type: 'picture', title: 'Santa Lucia commercial', text: 'On-screen debut, 2014.', image: 'images/acting.jpg', size: 'wide', focus: '50% 30%' },
+  { type: 'voice', title: 'Voiceover sample', text: 'Press play to hear a narration.', video: 'https://youtu.be/gbMRM8DZd4U', size: 'wide' },
   { type: 'voice', title: 'Narration', text: 'Voiceovers for documentaries and stories.', image: 'images/mic.jpg' },
   { type: 'picture', title: 'Mostfit', text: 'Campaign poster for a physiotherapy centre.', image: 'images/design-mostfit.jpg', size: 'tall' },
   { type: 'words', title: 'Author support', text: 'From manuscript to finished book.', image: 'images/book-launch.jpg' },

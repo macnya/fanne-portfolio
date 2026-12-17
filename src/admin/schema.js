@@ -1,3 +1,5 @@
+import { youtubeId, youtubeThumb } from '../lib/youtube.js'
+
 // Describes every editable part of the site and which form field to use for it.
 // Field types: text, textarea, image, select, tags (list of words), list (repeating group).
 
@@ -68,12 +70,13 @@ export const sections = [
     list: {
       itemName: 'piece',
       title: (w) => w.title || 'New piece',
-      thumb: (w) => w.image,
+      thumb: (w) => w.image || (youtubeId(w.video) ? youtubeThumb(youtubeId(w.video)) : ''),
       newItem: () => ({ type: 'words', title: '', text: '', image: '', size: '' }),
       fields: [
         { name: 'title', label: 'Title', type: 'text' },
         { name: 'text', label: 'Caption', type: 'textarea', rows: 2 },
-        { name: 'image', label: 'Image', type: 'image' },
+        { name: 'video', label: 'YouTube link (optional). Paste it and the piece plays the video on your site.', type: 'text', placeholder: 'https://youtu.be/...' },
+        { name: 'image', label: 'Image (optional for videos: the YouTube picture is used if you leave this empty)', type: 'image' },
         { name: 'type', label: 'Group (for the filter)', type: 'select', options: (content) => content.disciplines.map((d) => ({ value: d.id, label: d.title })) },
         {
           name: 'size', label: 'Shape in the gallery', type: 'select',
